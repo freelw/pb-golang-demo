@@ -13,8 +13,8 @@ type SessionRecord struct {
 }
 
 func main() {
-	client := pocketbase.NewClient("https://api.lexmount.net/pb",
-		pocketbase.WithAdminEmailPassword("wangli@lexmount.com", "rKNBhQkwvQtK1us"))
+	client := pocketbase.NewClient("http://127.0.0.1:8090")
+
 	collection := pocketbase.CollectionSet[SessionRecord](client, "sessions")
 
 	stream, err := collection.Subscribe()
